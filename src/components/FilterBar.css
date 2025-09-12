@@ -1,0 +1,19 @@
+/* src/components/FilterBar.css */
+.filter-bar {
+  display: flex;
+  justify-content: flex-start;
+  margin: 20px;
+  gap: 10px;
+}
+
+.filter-bar input {
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid #aaa;
+  outline: none;
+  transition: border 0.3s;
+}
+
+.filter-bar input:focus {
+  border-color: #4b6cb7;
+}

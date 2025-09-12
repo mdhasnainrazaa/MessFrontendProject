@@ -1,0 +1,76 @@
+/* src/pages/Login.css */
+
+/* Full screen and center alignment */
+.login-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: white;
+  font-family: 'Arial', sans-serif;
+}
+
+/* Card container */
+.login-card {
+  background-color: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  padding: 40px 30px;
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+  color: #1683dc;
+}
+
+/* Heading */
+.login-card h2 {
+  margin-bottom: 25px;
+  font-size: 2rem;
+  text-shadow: 1px 1px 4px rgba(0,0,0,0.3);
+}
+
+/* Form styling */
+.login-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* Input styling */
+.login-card input {
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  outline: none;
+  color: #333;
+}
+
+.login-card input::placeholder {
+  color: #aaa;
+}
+
+/* Button styling */
+.login-card button {
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background-color: #1683dc;
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.login-card button:hover {
+  background-color: #1683dc;
+  transform: scale(1.05);
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .login-card {
+    padding: 30px 20px;
+  }
+}

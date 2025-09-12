@@ -1,0 +1,68 @@
+/* src/pages/AdminPage.css */
+
+.admin-page {
+  padding: 20px;
+  max-width: 900px;
+  margin: auto;
+}
+
+.admin-stats {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  font-weight: bold;
+  background: #f0f0f0;
+  padding: 10px;
+  border-radius: 8px;
+}
+
+.mess-form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.mess-form input {
+  padding: 8px;
+  flex: 1;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+.mess-form button {
+  padding: 8px 16px;
+  border: none;
+  background-color: #0077ff;
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.admin-mess-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  background: #fafafa;
+}
+
+.admin-buttons button {
+  margin-left: 5px;
+  padding: 5px 10px;
+  border: none;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.admin-buttons button:first-child {
+  background-color: #0077ff; /* Edit */
+  color: white;
+}
+
+.admin-buttons button:last-child {
+  background-color: #da4b59; /* Delete */
+  color: white;
+}
