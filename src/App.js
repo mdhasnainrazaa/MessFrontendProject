@@ -1,4 +1,3 @@
-// src/App.js
 import React from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Navbar from "./components/Navbar";
@@ -9,6 +8,7 @@ import Login from "./pages/Login";
 import Register from "./pages/Register";
 import AdminPage from "./pages/AdminPage";
 import AdminRoute from "./components/AdminRoute";
+import Footer from "./components/Footer";
 
 function App() {
   return (
@@ -31,6 +31,7 @@ function App() {
           }
         />
       </Routes>
+      <Footer />
     </Router>
   );
 }

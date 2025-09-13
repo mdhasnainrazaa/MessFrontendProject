@@ -1,76 +1,537 @@
 /* src/pages/Login.css */
-
-/* Full screen and center alignment */
+/* Make sure these styles only apply within the login page */
 .login-page {
-  display: flex;
-  justify-content: center;
-  align-items: center;
   min-height: 100vh;
   background: white;
-  font-family: 'Arial', sans-serif;
-}
-
-/* Card container */
-.login-card {
-  background-color: rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(10px);
-  padding: 40px 30px;
-  border-radius: 15px;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
-  width: 100%;
-  max-width: 400px;
-  text-align: center;
-  color: #1683dc;
-}
-
-/* Heading */
-.login-card h2 {
-  margin-bottom: 25px;
-  font-size: 2rem;
-  text-shadow: 1px 1px 4px rgba(0,0,0,0.3);
-}
-
-/* Form styling */
-.login-card form {
   display: flex;
   flex-direction: column;
-  gap: 15px;
+  position: relative;
+  overflow: hidden;
 }
 
-/* Input styling */
-.login-card input {
-  padding: 12px;
-  border: none;
-  border-radius: 10px;
+/* Add padding to the main content area instead of the page */
+.login-page .login-container {
+  padding-top: 70px; /* Height of the navbar */
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  max-width: 1400px;
+  width: 100%;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+/* Background Elements - Removed */
+.login-page .login-background-elements {
+  display: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1; /* Lower than navbar */
+}
+
+.login-page .login-floating-shape {
+  display: none;
+  position: absolute;
+  z-index: 1; /* Lower than navbar */
+}
+
+/* Left Side - Branding */
+.login-page .login-branding {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  background: rgba(102, 126, 234, 0.1);
+  backdrop-filter: blur(10px);
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.login-page .login-brand-content {
+  max-width: 500px;
+  text-align: center;
+  color: #2d3748;
+}
+
+.login-page .login-brand-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.login-page .login-logo-icon {
+  font-size: 4rem;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1));
+  color: #667eea;
+}
+
+.login-page .login-brand-name {
+  font-size: 3rem;
+  font-weight: 800;
+  margin: 0;
+  background: linear-gradient(45deg, #667eea, #764ba2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.login-page .login-brand-tagline {
+  font-size: 1.25rem;
+  line-height: 1.6;
+  margin-bottom: 3rem;
+  opacity: 0.8;
+  font-weight: 300;
+  color: #4a5568;
+}
+
+.login-page .login-brand-features {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.login-page .login-feature-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: #2d3748;
+}
+
+.login-page .login-feature-icon {
+  font-size: 1.5rem;
+  flex-shrink: 0;
+  color: #667eea;
+}
+
+/* Right Side - Login Form */
+.login-page .login-form-section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  height: 100%;
+  box-sizing: border-box;
+  background: #fff;
+  position: relative;
+  z-index: 2;
+}
+
+.login-page .login-card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 2.5rem;
+  width: 100%;
+  max-width: 480px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+  border: 1px solid #e2e8f0;
+  box-sizing: border-box;
+}
+
+.login-page .login-header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.login-page .login-title {
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: #2d3748;
+  margin-bottom: 0.5rem;
+}
+
+.login-page .login-subtitle {
+  color: #718096;
   font-size: 1rem;
+  font-weight: 400;
+}
+
+/* Form Styling */
+.login-page .login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.login-page .login-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.login-page .login-form-label {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #2d3748;
+}
+
+.login-page .login-input-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.login-page .login-input-icon {
+  position: absolute;
+  left: 1rem;
+  font-size: 1.2rem;
+  z-index: 1;
+  color: #718096;
+}
+
+.login-page .login-form-input {
+  width: 100%;
+  padding: 1rem 1rem 1rem 3rem;
+  border: 2px solid #e2e8f0;
+  border-radius: 15px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(5px);
+}
+
+.login-page .login-form-input:focus {
   outline: none;
-  color: #333;
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+  background: white;
 }
 
-.login-card input::placeholder {
-  color: #aaa;
-}
-
-/* Button styling */
-.login-card button {
-  padding: 12px;
+.login-page .login-password-toggle {
+  position: absolute;
+  right: 1rem;
+  background: none;
   border: none;
-  border-radius: 10px;
-  background-color: #1683dc;
-  color: #fff;
-  font-size: 1rem;
+  font-size: 1.2rem;
+  cursor: pointer;
+  color: #718096;
+  transition: color 0.3s ease;
+  z-index: 1;
+}
+
+.login-page .login-password-toggle:hover {
+  color: #667eea;
+}
+
+.login-page .login-form-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0.5rem 0;
+}
+
+.login-page .login-checkbox-container {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  color: #4a5568;
+  cursor: pointer;
+  user-select: none;
+}
+
+.login-page .login-checkbox-container input {
+  width: auto;
+  margin: 0;
+}
+
+.login-page .login-forgot-link {
+  color: #667eea;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.login-page .login-forgot-link:hover {
+  color: #5a67d8;
+  text-decoration: underline;
+}
+
+/* Updated Login Button to match navbar styling */
+.login-page .login-btn {
+  width: 100%;
+  padding: 1.25rem;
+  background: #667eea;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  font-weight: 600;
   cursor: pointer;
   transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
 }
 
-.login-card button:hover {
-  background-color: #1683dc;
-  transform: scale(1.05);
+.login-page .login-btn:hover:not(:disabled) {
+  background: #5a67d8;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
 }
 
-/* Responsive */
-@media (max-width: 480px) {
-  .login-card {
-    padding: 30px 20px;
+.login-page .login-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.login-page .login-btn.loading {
+  background: #a0aec0;
+}
+
+.login-page .login-spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid transparent;
+  border-top: 2px solid white;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.login-page .login-error-message {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem;
+  background: rgba(245, 101, 101, 0.1);
+  border: 1px solid rgba(245, 101, 101, 0.3);
+  border-radius: 10px;
+  color: #c53030;
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+.login-page .login-error-icon {
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+.login-page .login-footer {
+  margin-top: 2rem;
+  text-align: center;
+}
+
+.login-page .login-signup-prompt {
+  color: #718096;
+  font-size: 0.95rem;
+  margin-bottom: 1.5rem;
+}
+
+.login-page .login-signup-link {
+  color: #667eea;
+  text-decoration: none;
+  font-weight: 600;
+  margin-left: 0.25rem;
+}
+
+.login-page .login-signup-link:hover {
+  text-decoration: underline;
+}
+
+.login-page .login-divider {
+  position: relative;
+  margin: 1.5rem 0;
+  color: #a0aec0;
+  font-size: 0.9rem;
+}
+
+.login-page .login-divider::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: #e2e8f0;
+  z-index: 1;
+}
+
+.login-page .login-divider span {
+  background: white;
+  padding: 0 1rem;
+  position: relative;
+  z-index: 2;
+}
+
+.login-page .login-back-home-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #718096;
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.login-page .login-back-home-link:hover {
+  color: #667eea;
+}
+
+.login-page .login-home-icon {
+  font-size: 1.1rem;
+}
+
+/* Security Notice */
+.login-page .login-security-notice {
+  background: rgba(102, 126, 234, 0.05);
+  backdrop-filter: blur(10px);
+  padding: 1rem;
+  text-align: center;
+  border-top: 1px solid rgba(102, 126, 234, 0.1);
+  position: relative;
+  z-index: 2;
+}
+
+.login-page .login-notice-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  color: #4a5568;
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+.login-page .login-security-icon {
+  font-size: 1.1rem;
+  color: #667eea;
+}
+
+/* Responsive Design */
+@media screen and (max-width: 968px) {
+  .login-page .login-container {
+    grid-template-columns: 1fr;
   }
+
+  .login-page .login-branding {
+    display: none;
+  }
+
+  .login-page .login-form-section {
+    min-height: 100vh;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .login-page .login-card {
+    padding: 2rem;
+    margin: 1rem;
+    border-radius: 20px;
+  }
+
+  .login-page .login-title {
+    font-size: 1.875rem;
+  }
+
+  .login-page .login-brand-name {
+    font-size: 2.5rem;
+  }
+
+  .login-page .login-form-options {
+    flex-direction: column;
+    gap: 1rem;
+    align-items: stretch;
+  }
+
+  .login-page .login-checkbox-container {
+    justify-content: center;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .login-page .login-form-section {
+    padding: 1rem;
+  }
+
+  .login-page .login-card {
+    padding: 1.5rem;
+  }
+
+  .login-page .login-title {
+    font-size: 1.5rem;
+  }
+
+  .login-page .login-floating-shape {
+    display: none;
+  }
+
+  .login-page .login-security-notice {
+    padding: 0.75rem;
+  }
+
+  .login-page .login-notice-content {
+    font-size: 0.8rem;
+  }
+}
+
+/* Add this to ensure the login form doesn't affect other pages */
+body:not(.login-page) .login-form-section {
+  display: none;
+}
+
+/* Force display for login form section */
+.login-page .login-form-section {
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  position: relative !important;
+  z-index: 2 !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: calc(100vh - 70px);
+  padding: 2rem !important;
+  background: #fff !important;
+}
+
+/* Ensure login card is visible */
+.login-page .login-card {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  width: 100% !important;
+  max-width: 480px !important;
+  margin: 0 auto;
+  padding: 2.5rem !important;
+  background: #fff !important;
+  border-radius: 16px !important;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05) !important;
+  border: 1px solid #e2e8f0 !important;
+}
+
+/* Fix container layout */
+.login-page .login-container {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  min-height: 100vh;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* Make sure the branding section is visible */
+.login-page .login-branding {
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
 }
